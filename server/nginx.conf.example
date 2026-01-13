@@ -1,0 +1,37 @@
+# WebKyy - Nginx server block (example)
+# Catatan:
+# - Set root ke folder WebKyy.
+# - Pastikan PHP-FPM sudah benar (fastcgi_pass).
+
+server {
+  listen 80;
+  server_name example.com;
+  root /var/www/WebKyy;
+  index index.php;
+
+  # Block direct access to internal app files
+  location ^~ /app/ { return 404; }
+
+  # Redirect /something.php or /something.html -> /something (clean URL)
+  rewrite ^/(.+)\.(php|html?)$ /$1 permanent;
+
+  # Serve static files, fallback to front controller
+  location / {
+    try_files $uri $uri/ /index.php?$query_string;
+  }
+
+  # Optional caching for assets
+  location ~* \.(?:css|js|svg|png|jpg|jpeg|webp|ico)$ {
+    expires 7d;
+    add_header Cache-Control "public";
+    try_files $uri =404;
+  }
+
+  # PHP
+  location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_param HTTPS $https if_not_empty;
+    fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+  }
+}

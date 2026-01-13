@@ -1,0 +1,20 @@
+WebKyy - OpenLiteSpeed (OLS)
+
+Opsi paling mudah (direkomendasikan):
+1) Copy file `server/apache.htaccess` menjadi `.htaccess` di root project (sudah disertakan).
+2) Di WebAdmin OLS:
+   - Virtual Hosts -> (pilih vhost) -> General
+     - Enable .htaccess: ON
+   - Virtual Hosts -> (pilih vhost) -> Rewrite
+     - Enable Rewrite: ON
+3) Restart OLS jika diperlukan.
+
+Jika .htaccess tidak terbaca:
+- Pastikan permission folder dan file benar.
+- Pastikan Document Root mengarah ke folder project WebKyy.
+
+Catatan:
+- Aturan .htaccess sudah:
+  - mengarahkan semua request ke index.php
+  - menghapus ekstensi .php/.html dari URL
+  - memblok akses langsung ke folder /app
